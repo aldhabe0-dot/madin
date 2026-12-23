@@ -2,170 +2,122 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f766e" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="مدين | Madin" />
-  <meta name="description" content="تطبيق مدين لإدارة وتوثيق الديون ومتابعة الأرصدة." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مدين | Madin - إدارة وتوثيق الديون</title>
   <meta name="google-site-verification" content="Wu8SViB9wA6YCLM_a-ComH7y5ZtQ7hGRgmqfsxq_R6g" />
-
-  <base href="/madin/app/" />
-
-  <title>مدين | Madin - التطبيق</title>
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="favicon.png" />
-  <link rel="apple-touch-icon" href="icons/Icon-192.png" />
-
   <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      background-color: #f8fafc;
-      color: #0f172a;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
     }
-    #loading {
-      position: fixed;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.7; }
+    .container { max-width: 820px; margin: 0 auto; padding: 24px 16px 48px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 22px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      background: #ccfbf1;
+      color: var(--primary-dark);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 8px; font-size: 2rem; color: var(--primary-dark); }
+    h2 { margin: 0 0 12px; font-size: 1.25rem; }
+    p { margin: 0 0 14px; color: var(--muted); }
+    .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+    .btn {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      background: #f8fafc;
-      z-index: 9999;
-      text-align: center;
-      padding: 24px;
-    }
-    .spinner {
-      width: 42px;
-      height: 42px;
-      border: 4px solid #ccfbf1;
-      border-top-color: #0f766e;
-      border-radius: 50%;
-      animation: spin 0.85s linear infinite;
-    }
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-    .err-box {
-      display: none;
-      max-width: 460px;
-      background: #fff;
-      border: 1px solid #fecaca;
-      color: #991b1b;
+      text-decoration: none;
+      padding: 13px 20px;
       border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 0.92rem;
-      line-height: 1.6;
-      direction: ltr;
-      text-align: left;
-      word-break: break-word;
-    }
-    .retry-btn {
-      margin-top: 8px;
-      background: #0f766e;
-      color: #fff;
-      border: 0;
-      border-radius: 10px;
-      padding: 10px 18px;
-      font-size: 0.95rem;
       font-weight: 700;
-      cursor: pointer;
+      font-size: 0.98rem;
+      min-width: 210px;
+      transition: 0.2s ease;
+    }
+    .btn-android { background: var(--primary); color: #ffffff; }
+    .btn-android:hover { background: var(--primary-dark); }
+    .btn-ios { background: #0f172a; color: #ffffff; }
+    .btn-ios:hover { background: #1e293b; }
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 14px; }
+    .feature { background: #f1f5f9; border-radius: 12px; padding: 14px; font-size: 0.94rem; }
+    .contact-list { list-style: none; padding: 0; margin: 0; }
+    .contact-list a { color: var(--primary-dark); text-decoration: none; font-weight: 600; }
+    footer { text-align: center; font-size: 0.9rem; color: var(--muted); margin-top: 18px; }
+    footer a { color: var(--primary-dark); text-decoration: none; margin: 0 8px; }
+    .note {
+      font-size: 0.88rem;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-top: 16px;
     }
   </style>
 </head>
 <body>
-  <div id="loading">
-    <div class="spinner" id="spinner"></div>
-    <div id="loading-text">جاري تحميل تطبيق مدين...</div>
-    <div class="err-box" id="err-box"></div>
-    <button class="retry-btn" id="retry-btn" style="display:none;" onclick="hardReload()">إعادة المحاولة</button>
+  <div class="container">
+    <div class="card">
+      <span class="badge">تطبيق مدين | Madin</span>
+      <h1>مدين | Madin</h1>
+      <p>
+        تسجيل الديون وتسهيل التعاملات مع إمكانية رؤية صاحب الدين دينه في أي وقت
+        والمحافظة عليها من الضياع، مع رؤية معلومات كل مدين وتقييمه لدى الآخرين.
+      </p>
+
+      <div class="buttons">
+        <a class="btn btn-android" href="https://github.com/aldhabe0-dot/madin/releases/download/v1.0.1/madin-latest.apk" download>
+          تحميل للأندرويد (APK)
+        </a>
+        <a class="btn btn-ios" href="https://aldhabe0-dot.github.io/madin/app/" target="_blank" rel="noopener">
+          تشغيل على آيفون (نسخة الويب)
+        </a>
+      </div>
+
+      <div class="note">
+        <strong>لمستخدمي آيفون (iPhone):</strong> افتح «نسخة الويب» في متصفح Safari،
+        ثم اضغط على زر المشاركة واختر <strong>إضافة إلى الشاشة الرئيسية</strong> لاستخدام التطبيق بسهولة.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>مميزات البرنامج</h2>
+      <div class="features">
+        <div class="feature">تسجيل الديون وتنظيمها وحفظها من الضياع.</div>
+        <div class="feature">تمكين صاحب الدين من الاطلاع على دينه في أي وقت.</div>
+        <div class="feature">عرض معلومات كل مدين وتقييمه لدى الآخرين.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>معلومات التواصل</h2>
+      <ul class="contact-list">
+        <li>البريد الإلكتروني: <a href="mailto:aldhabe0@gmail.com">aldhabe0@gmail.com</a></li>
+      </ul>
+    </div>
+
+    <footer>
+      <a href="./privacy.html">سياسة الخصوصية</a> |
+      <span>© 2026 مدين (Madin)</span>
+    </footer>
   </div>
-
-  <script>
-    const loadingEl = document.getElementById('loading');
-    const spinnerEl = document.getElementById('spinner');
-    const textEl = document.getElementById('loading-text');
-    const errBox = document.getElementById('err-box');
-    const retryBtn = document.getElementById('retry-btn');
-
-    function showError(msg) {
-      spinnerEl.style.display = 'none';
-      textEl.textContent = 'تعذّر تشغيل التطبيق على المتصفح';
-      errBox.style.display = 'block';
-      errBox.textContent = msg;
-      retryBtn.style.display = 'inline-block';
-    }
-
-    async function hardReload() {
-      try {
-        if ('serviceWorker' in navigator) {
-          const regs = await navigator.serviceWorker.getRegistrations();
-          await Promise.all(regs.map((r) => r.unregister()));
-        }
-        if ('caches' in window) {
-          const keys = await caches.keys();
-          await Promise.all(keys.map((k) => caches.delete(k)));
-        }
-      } catch (_) {}
-      const url = new URL(window.location.href);
-      url.searchParams.set('v', Date.now().toString());
-      window.location.replace(url.toString());
-    }
-
-    window.addEventListener('error', (e) => {
-      showError(e.message || e.error?.message || 'Script error');
-    });
-    window.addEventListener('unhandledrejection', (e) => {
-      const reason = e.reason?.message || String(e.reason || 'Unhandled promise rejection');
-      showError(reason);
-    });
-
-    function loadScript(src) {
-      return new Promise((resolve, reject) => {
-        const s = document.createElement('script');
-        s.src = src;
-        s.async = true;
-        s.onload = () => resolve(true);
-        s.onerror = () => reject(new Error('Failed to load ' + src));
-        document.body.appendChild(s);
-      });
-    }
-
-    (async function bootFlutter() {
-      try {
-        const serviceWorkerVersion = null;
-        await loadScript('flutter_bootstrap.js');
-
-        const observer = new MutationObserver(() => {
-          const flutterView = document.querySelector('flt-glass-pane, flutter-view');
-          if (flutterView && loadingEl) {
-            loadingEl.remove();
-            observer.disconnect();
-          }
-        });
-        observer.observe(document.body, { childList: true, subtree: true });
-
-        if (window._flutter && window._flutter.loader) {
-          window._flutter.loader.load({
-            serviceWorkerSettings: serviceWorkerVersion
-              ? { serviceWorkerVersion, timeoutMillis: 4000 }
-              : undefined,
-            onEntrypointLoaded: async function (engineInitializer) {
-              const appRunner = await engineInitializer.initializeEngine();
-              await appRunner.runApp();
-              if (loadingEl) loadingEl.remove();
-            },
-          });
-        }
-      } catch (err) {
-        showError(err && err.message ? err.message : String(err));
-      }
-    })();
-  </script>
 </body>
 </html>
